@@ -1,0 +1,40 @@
+name: Android build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-37.2" "build-tools;36.0.0"
+      - name: Build and lint
+        run: >-
+          ./gradlew :pdfviewer:assembleRelease :sample:assembleDebug
+          :sample:assembleRelease :sample:bundleRelease
+          :pdfviewer:lintDebug :sample:lintDebug
+      - name: Check 16 KB packaging
+        run: |
+          for archive in pdfviewer/build/outputs/aar/pdfviewer-release.aar \
+              sample/build/outputs/apk/release/sample-release-unsigned.apk \
+              sample/build/outputs/bundle/release/sample-release.aab; do
+            entries=$(unzip -Z1 "$archive")
+            if grep -E '\.so$' <<< "$entries"; then
+              echo "Unexpected native library in $archive"
+              exit 1
+            fi
+          done
+          "$ANDROID_HOME/build-tools/36.0.0/zipalign" -c -P 16 4 \
+              sample/build/outputs/apk/release/sample-release-unsigned.apk

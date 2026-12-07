@@ -1,0 +1,4 @@
+<resources>
+    <string name="native_pdf_viewer_page_description">Page %1$d of %2$d</string>
+    <string name="native_pdf_viewer_page_unavailable">Page unavailable</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Native PDF Viewer</string>
+    <string name="open_pdf">Open PDF</string>
+    <string name="open_demo">Demo</string>
+    <string name="loading_pdf">Opening PDF…</string>
+    <string name="empty_pdf">Open a PDF or try the sample document.</string>
+    <string name="open_failed">Couldn’t open this PDF. It may be damaged, password-protected, or no longer available.</string>
+    <string name="demo_failed">Couldn’t create the sample document. Try opening a PDF from your device.</string>
+    <string name="picker_unavailable">A file picker is unavailable on this device.</string>
+</resources>
