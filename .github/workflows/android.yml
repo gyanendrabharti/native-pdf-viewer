@@ -19,7 +19,10 @@ jobs:
           java-version: "21"
       - uses: gradle/actions/setup-gradle@v4
       - name: Install Android SDK
-        run: sdkmanager "platforms;android-37.2" "build-tools;36.0.0"
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-37.2 build-tools;36.0.0'
+          log-accepted-android-sdk-licenses: 'false'
       - name: Build and lint
         run: >-
           ./gradlew :pdfviewer:assembleRelease :sample:assembleDebug
